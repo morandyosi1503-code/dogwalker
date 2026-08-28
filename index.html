@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="שירות דוג ווקר בוטיק ברמת גן וגבעתיים. מעל 10 שנות ניסיון, יחס אישי ללא עובדים מתחלפים. צרו קשר לתיאום פגישת היכרות בחינם!">
+    <title>דוג ווקר בוטיק - רמת גן וגבעתיים</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* פלטה בהירה, חיה וטבעית: שמיים בהירים, דשא רענן ולבן נקי */
+            --bg-page: #f4fbf7;           /* רקע בהיר, רענן ונעים לעין */
+            --card-bg: #ffffff;           /* כרטיסים לבנים ונקיים */
+            --card-bg-subtle: #eef9f2;    /* רקע משני עדין וטבעי */
+            
+            --accent-green: #10b981;      /* ירוק דשא חי ובוטח */
+            --accent-blue: #0ea5e9;       /* תכלת שמיים מאיר */
+            --accent-hover: #059669;
+            
+            --text-main: #1e293b;         /* טקסט כהה, חד וקריא מאוד */
+            --text-muted: #64748b;        /* אפור רך ונעים */
+            --star-color: #f59e0b;        /* זהב זוהר */
+            
+            --shadow-soft: 0 10px 30px rgba(16, 185, 129, 0.08);
+            --shadow-hover: 0 20px 40px rgba(16, 185, 129, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Rubik', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.7;
+            position: relative;
+        }
+
+        /* --- רקע בהיר, חי ותלת-ממדי עם כתמי אור של טבע ושמים --- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 10% 15%, rgba(14, 165, 233, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.1) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5) 0%, transparent 60%),
+                #f4fbf7;
+            background-attachment: fixed;
+        }
+
+        /* --- Header מואר שחושף את התמונה במלוא הדרה --- */
+        header {
+            background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.75)), url('https://i.ibb.co/r9rf3g1/dog-jpg.png');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            color: white;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        header h1 { 
+            font-size: clamp(2rem, 5vw, 2.8rem); 
+            margin-bottom: 15px; 
+            font-weight: 900; 
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4); 
+        }
+
+        header p { 
+            font-size: clamp(1.05rem, 3vw, 1.25rem); 
+            margin: 0 auto 30px; 
+            color: rgba(255, 255, 255, 0.95); 
+            max-width: 800px; 
+            text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+
+        .header-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            background: white;
+            color: var(--accent-green);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* --- כפתורים ואלמנטים עיצוביים --- */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--accent-green), #059669);
+            color: white;
+            padding: 16px 36px;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn:hover, .btn:focus { 
+            transform: translateY(-3px) scale(1.02); 
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, #059669, #047857);
+            outline: none;
+        }
+
+        .container { 
+            max-width: 1050px; 
+            margin: 0 auto; 
+            padding: 40px 20px; 
+            width: 100%;
+        }
+
+        section {
+            background: var(--card-bg);
+            margin-bottom: 40px;
+            padding: 50px 35px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(16, 185, 129, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--text-main);
+            margin-bottom: 40px;
+            font-size: clamp(1.8rem, 4vw, 2.4rem);
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+            margin: 12px auto 0;
+            border-radius: 10px;
+        }
+
+        /* כרטיס יוסי */
+        .yossi-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+            border-right: 6px solid var(--accent-green);
+            border-radius: 22px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.08);
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
+            border-left: 1px solid rgba(16, 185, 129, 0.15);
+            border-bottom: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .yossi-card h3 {
+            color: #065f46;
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+        }
+
+        .yossi-card h3 i { color: var(--accent-green); }
+
+        .yossi-card p {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        /* רשימת יתרונות */
+        .benefits-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .benefit-item {
+            background: var(--card-bg-subtle);
+            padding: 30px;
+            border-radius: 22px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(16, 185, 129, 0.12);
+        }
+
+        .benefit-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent-green);
+            box-shadow: var(--shadow-hover);
+            background: #ffffff;
+        }
+
+        .benefit-item strong {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .benefit-item strong i {
+            color: var(--accent-green);
+            margin-left: 10px;
+        }
+
+        .benefit-item {
+            color: var(--text-muted);
+        }
+
+        /* אזורים */
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .location-card {
+            background: var(--card-bg-subtle);
+            padding: 30px;
+            border-radius: 22px;
+            border: 1px solid rgba(16, 185, 129, 0.12);
+        }
+
+        .location-card h3 {
+            color: #065f46;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 800;
+        }
+
+        .location-card h3 i { color: var(--accent-green); }
+
+        .location-card ul { list-style: none; }
+        .location-card ul li { margin-bottom: 10px; position: relative; padding-right: 22px; color: var(--text-muted); }
+        .location-card ul li::before { content: "🐾"; position: absolute; right: 0; font-size: 0.85rem; top: 1px; }
+
+        /* הודעת פעילות */
+        .schedule-notice {
+            background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #065f46;
+            padding: 22px;
+            border-radius: 18px;
+            text-align: center;
+            font-weight: 700;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* מחירון */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .price-card {
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: 26px;
+            padding: 40px 25px;
+            text-align: center;
+            background: var(--card-bg-subtle);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent-green);
+            background: #ffffff;
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--accent-green);
+            background: linear-gradient(to bottom, #ffffff 0%, #f0fdf4 100%);
+            position: relative;
+            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.15);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-blue));
+            color: white;
+            padding: 6px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .price-card h3 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .price-card .price { 
+            font-size: clamp(2.4rem, 5vw, 3rem); 
+            color: #065f46; 
+            margin: 15px 0 5px; 
+            font-weight: 900; 
+        }
+
+        .price-card .price del { font-size: 1.1rem; color: #94a3b8; font-weight: 400; margin-right: 8px; }
+        .price-card .sub-price { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 20px; font-weight: 500; }
+
+        .price-card ul { list-style: none; margin: 15px 0 25px; text-align: right; }
+        .price-card ul li { margin-bottom: 14px; display: flex; align-items: flex-start; gap: 12px; font-size: 1rem; color: var(--text-muted); }
+        .price-card ul li i { color: var(--accent-green); margin-top: 4px; }
+
+        .promo-box {
+            background: var(--card-bg-subtle);
+            border-right: 6px solid var(--accent-green);
+            padding: 28px;
+            border-radius: 18px;
+            margin-top: 35px;
+            border: 1px solid rgba(16, 185, 129, 0.15);
+        }
+
+        .referral-box {
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+            border: 2px dashed var(--accent-green);
+            padding: 35px;
+            border-radius: 26px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* המלצות */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .review-card {
+            background: var(--card-bg-subtle);
+            border-radius: 22px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid rgba(16, 185, 129, 0.12);
+        }
+
+        .review-stars {
+            color: var(--star-color);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .author-details {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid rgba(16, 185, 129, 0.15);
+            padding-top: 16px;
+        }
+
+        .review-author {
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .review-dog {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* גלריית תמונות */
+        .gallery-slider {
+            overflow: hidden;
+            width: 100%;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 18px;
+            width: max-content;
+            animation: scroll-gallery 40s linear infinite;
+        }
+
+        .gallery-slider:hover .gallery-track {
+            animation-play-state: paused;
+        }
+
+        .gallery-item {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ffffff;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.06);
+            box-shadow: var(--shadow-hover);
+        }
+
+        @keyframes scroll-gallery {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        /* שאלות נפוצות */
+        details { 
+            margin-bottom: 14px; 
+            padding: 24px; 
+            background: var(--card-bg-subtle); 
+            border-radius: 18px; 
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            border: 1px solid rgba(16, 185, 129, 0.12);
+        }
+
+        details:hover {
+            border-color: var(--accent-green);
+            background: #ffffff;
+        }
+
+        summary { 
+            font-weight: 800; 
+            color: var(--text-main); 
+            outline: none;
+            font-size: 1.15rem;
+        }
+
+        details p { margin-top: 12px; color: var(--text-muted); line-height: 1.7; }
+
+        /* טופס יצירת קשר */
+        form { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 18px; 
+            max-width: 550px; 
+            margin: 0 auto; 
+            width: 100%;
+            background: var(--card-bg-subtle);
+            padding: 40px;
+            border-radius: 26px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: var(--shadow-soft);
+        }
+
+        input, textarea { 
+            padding: 16px; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 14px; 
+            font-size: 1rem; 
+            width: 100%; 
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        /* כפתור וואטסאפ צף */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.12);
+        }
+
+        footer { 
+            text-align: center; 
+            padding: 40px 20px; 
+            background: #0f172a; 
+            color: #94a3b8; 
+            font-size: 0.95rem; 
+        }
+
+        @media (max-width: 600px) {
+            section { padding: 30px 18px; }
+            .btn { width: 100%; }
+            form { padding: 22px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <span class="badge">⭐ מעל 10 שנות ניסיון • מאות המלצות • עסק משפחתי</span>
+        <h1>אל תתפשרו על מי שמטייל עם הכלב שלכם - הטיול המושלם בשבילו, השקט הנפשי שלך.</h1>
+        <p>מעל 10 שנות ניסיון, מאות המלצות וחום של בית, אנחנו דואגים לכלב שלכם ברמת גן וגבעתיים בדיוק כמו לכלב שלנו. שירות דוג ווקר בוטיק על ידי זוג אוהב ומנוסה - ללא עובדים מתחלפים, עם דייקנות ויחס אישי בכל טיול.</p>
+        
+        <div class="header-actions">
+            <a href="#contact" class="btn"><i class="fas fa-arrow-left" aria-hidden="true"></i> לתיאום פגישת היכרות בחינם</a>
+            
+            <div class="social-links">
+                <a href="https://wa.me/972534414181" class="social-icon wa" target="_blank" rel="noopener noreferrer" aria-label="פנייה בוואטסאפ"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+                <a href="https://www.facebook.com/%D7%93%D7%95%D7%91-%D7%95%D7%95%D7%A7%D7%A8-%D7%91%D7%A8%D7%9E%D7%AA-%D7%92%D7%9F-105409788461996/" class="social-icon fb" target="_blank" rel="noopener noreferrer" aria-label="עמוד הפייסבוק שלנו"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="https://www.instagram.com/dogwalker.ramat_gan?igsi=MXJraTRpeXJkdHRodA==" class="social-icon ig" target="_blank" rel="noopener noreferrer" aria-label="עמוד האינסטגרם שלנו"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section id="about">
+            <h2 class="section-title">למה בעלי כלבים ברמת גן וגבעתיים בוחרים דווקא בנו?</h2>
+
+            <p style="text-align: center; max-width: 850px; margin: 0 auto 30px; font-size: 1.1rem; color: var(--text-muted);">
+                כשאתם מוסרים את המפתחות לבית ואת הכלב שלכם לטיול - אתם מפקדים בידיים שלנו את בן המשפחה היקר לכם מכל. 
+                מעל <strong>10 שנות ניסיון בשטח ועשרות לקוחות ממליצים</strong>, אנחנו מבינים בדיוק מה הכלב שלכם צריך כדי לחזור הביתה שמח, רגוע ולאחר פריקת אנרגיה.
+            </p>
+            
+            <div class="yossi-card">
+                <h3><i class="fas fa-heart" aria-hidden="true"></i> קצת עלי:</h3>
+                <p>היי אני יוסי, אב ל-4 ילדים ובעל שני כלבים. יש לי סבלנות אינסופית והבנה עמוקה של שפת הגוף הכלבית, אני יודע להתחבר לכל כלב - החל מכלבים אנרגטיים שזקוקים לפריקת אנרגיה בריאה, ועד לכלבים חששנים שזקוקים לביטחון ורוגע. עבורי זו אינה עוד עבודה, אלא אהבה אמיתית לבעלי חיים.</p>
+            </div>
+
+            <ul class="benefits-list">
+                <li class="benefit-item">
+                    <strong><i class="fas fa-user-shield" aria-hidden="true"></i> 100% יציבות וביטחון</strong>
+                    אצלנו אין עובדים מתחלפים, סטודנטים מזדמנים או פרצופים חדשים בכל שבוע. יוסי מוליך את הכלבים באופן אישי – הכלב שלכם רואה את אותה הדמות האהובה והמוכרת מדי יום.
+                </li>
+                <li class="benefit-item">
+                    <strong><i class="fas fa-camera" aria-hidden="true"></i> עדכונים בזמן אמת לנייד</strong>
+                    אתם לא צריכים לנחש! בסיום כל טיול תקבלו מאיתנו תמונה משמחת ועדכון מהיר ישירות לוואטסאפ, כדי שתוכלו להמשיך את יום העבודה בראש שקט לחלוטין.
+                </li>
+                <li class="benefit-item">
+                    <strong><i class="fas fa-shield-dog" aria-hidden="true"></i> בטיחות מעל הכל</strong>
+                    דגש פדנטי על שתיית מים, הליכה בצל בימים חמים, התאמת הקצב לאופי הכלב והקפדה על הולכה בטוחה ברצועה בכל רגע נתון.
+                </li>
+                <li class="benefit-item">
+                    <strong><i class="fas fa-paw" aria-hidden="true"></i> קבוצות קטנות עד 4 כלבים</strong>
+                    בטיולים הקבוצתיים אנחנו משלבים אך ורק כלבים עם אנרגיה מתאימה ולא עורכים טיולים המוניים, כדי שכל כלב יקבל תשומת לב מלאה, חום ואהבה.
+                </li>
+            </ul>
+
+            <p style="text-align: center; font-weight: 800; margin-top: 35px; color: var(--accent-green); font-size: 1.2rem;">
+                ✨ איתנו אתם לא קונים רק טיול - אתם קונים שקט נפשי מלא.
+            </p>
+        </section>
+
+        <div class="schedule-notice">
+            <i class="fas fa-calendar-alt" aria-hidden="true"></i> ימי פעילות השירות: ימים ראשון עד חמישי, ללא שישי שבת.
+        </div>
+
+        <section id="areas">
+            <h2 class="section-title">אזורי הפעילות שלנו</h2>
+            <div class="locations-grid">
+                <div class="location-card">
+                    <h3><i class="fas fa-location-dot" aria-hidden="true"></i> רמת גן</h3>
+                    <ul>
+                        <li>מרום נווה</li>
+                        <li>נווה יהושע - ערמונים</li>
+                        <li>תל גנים - קריית בורוכוב</li>
+                        <li>לב הזהב - עלומים</li>
+                        <li>הבילוים</li>
+                        <li>נגבה - הירדן</li>
+                    </ul>
+                </div>
+                <div class="location-card">
+                    <h3><i class="fas fa-location-dot" aria-hidden="true"></i> גבעתיים</h3>
+                    <ul>
+                        <li>אזור קניון גבעתיים</li>
+                        <li>שכונת כורזין</li>
+                        <li>תל גנים</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing">
+            <h2 class="section-title">מחירון ומסלולי טיול</h2>
+            
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>טיול קבוצתי</h3>
+                    <div class="price">₪50</div>
+                    <div class="sub-price">לטיול חצי שעה</div>
+                    <ul>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>קבוצות איכותיות עד 4 כלבים בלבד</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>חצי שעה של פריקת אנרגיה וחברותא</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>השגחה צמודה ויחס חם</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>ללא התחייבות</span></li>
+                    </ul>
+                    <a href="#contact" class="btn" style="background: var(--text-main);">להזמנת טיול</a>
+                </div>
+
+                <div class="price-card featured">
+                    <span class="popular-badge">המשתלם ביותר!</span>
+                    <h3>מנוי חודשי קבוע</h3>
+                    <div class="price">950₪ <del>1100₪</del></div>
+                    <div class="sub-price">לחודש (במקום תשלום יומיומי)</div>
+                    <ul>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>טיול קבוצתי יומי (ימים א'-ה')</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>חצי שעה מלאה בכל יום חול</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>שריון מקום קבוע בלו"ז</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>המחיר המוזל והמשתלם ביותר!</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>הסבר מפורט על המנוי יינתן בטלפון</span></li>
+                    </ul>
+                    <a href="#contact" class="btn">להצטרפות למנוי</a>
+                </div>
+
+                <div class="price-card">
+                    <h3>טיול פרטני</h3>
+                    <div class="price">₪65</div>
+                    <div class="sub-price">לטיול חצי שעה (1-על-1)</div>
+                    <ul>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>תשומת לב מלאה ובלעדית לכלבכם</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>חצי שעה בקצב אישי ומותאם</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>אידיאלי לכלבים שזקוקים לשקט</span></li>
+                        <li><i class="fas fa-check" aria-hidden="true"></i><span>יחס אישי ומפנק במיוחד</span></li>
+                    </ul>
+                    <a href="#contact" class="btn" style="background: var(--text-main);">להזמנת טיול</a>
+                </div>
+            </div>
+
+            <div class="promo-box">
+                <p style="font-size: 1.15rem; color: #065f46; font-weight: 800;"><i class="fas fa-paw" aria-hidden="true"></i> מגדלים שני כלבים בבית?</p>
+                <p style="margin-top: 5px; color: var(--text-muted);">הכלב הראשון במחיר מלא, ועל <strong>הכלב השני משלמים 50% בלבד!</strong></p>
+            </div>
+        </section>
+
+        <section id="referral">
+            <div class="referral-box">
+                <p style="font-size: 1.3rem; color: #065f46; font-weight: 900;"><i class="fas fa-gift" aria-hidden="true"></i> מבצע חבר מביא חבר!</p>
+                <p style="margin: 10px 0; font-size: 1.1rem; color: var(--text-main);">ממליצים עלינו לשכן או חבר? <strong>שניכם מקבלים 2 טיולים במתנה!</strong></p> 
+                <span style="font-size: 0.9rem; color: var(--text-muted);">(קבלת ההטבה מותנית בהצטרפות החבר/השכן כלקוח קבוע)</span>
+            </div>
+        </section>
+
+        <section id="reviews">
+            <h2 class="section-title">מה הלקוחות שלנו אומרים?</h2>
+            <div class="reviews-grid">
+                
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars" aria-label="דירוג 5 מתוך 5 כוכבים">
+                            <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                        </div>
+                        <p class="review-text">"אין על יוסי!! אמין, אכפתי והכי חשוב שמקס עף עליו."</p>
+                    </div>
+                    <div class="author-details">
+                        <span class="review-author">מיכל ורועי</span>
+                        <span class="review-dog">ההורים של מקס (גבעתיים)</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars" aria-label="דירוג 5 מתוך 5 כוכבים">
+                            <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                        </div>
+                        <p class="review-text">"רואים מיד את האהבה והסבלנות של יוסי לכלבים."</p>
+                    </div>
+                    <div class="author-details">
+                        <span class="review-author">דניאל ש.</span>
+                        <span class="review-dog">אבא של לונה (רמת גן)</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars" aria-label="דירוג 5 מתוך 5 כוכבים">
+                            <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                        </div>
+                        <p class="review-text">"מומלץ מכל הלב! ענת"</p>
+                    </div>
+                    <div class="author-details">
+                        <span class="review-author">ענת כהן</span>
+                        <span class="review-dog">אמא של טופי (מרום נווה)</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2 class="section-title">רגעים של אושר מהטיולים שלנו 🐾</h2>
+            <div class="gallery-slider">
+                <div class="gallery-track">
+                    <img src="https://i.ibb.co/KjrZNsk1/Whats-App-Image-2026-08-28-at-22-26-48.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/hR55xzSq/Whats-App-Image-2026-08-28-at-22-26-48-8.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/0yJb80Fj/Whats-App-Image-2026-08-28-at-22-26-48-7.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/qMCWjRDP/Whats-App-Image-2026-08-28-at-22-26-48-6.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/BHX1FfsS/Whats-App-Image-2026-08-28-at-22-26-48-5.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/xK4cFxv8/Whats-App-Image-2026-08-28-at-22-26-48-4.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/9kVHn6Jy/Whats-App-Image-2026-08-28-at-22-26-48-3.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/hFs0fW0n/Whats-App-Image-2026-08-28-at-22-26-48-2.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/3Y7Tc7nm/Whats-App-Image-2026-08-28-at-22-26-48-1.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/Sj1hnC4/Whats-App-Image-2026-08-28-at-22-26-47.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/zTkDZ1BV/Whats-App-Image-2026-08-28-at-22-26-47-3.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/k2bfSSnS/Whats-App-Image-2026-08-28-at-22-26-47-2.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/23pqpP4R/Whats-App-Image-2026-08-28-at-22-26-47-1.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/N6z4YDGn/Whats-App-Image-2026-08-28-at-22-26-46.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/8n7YLHhd/Whats-App-Image-2026-08-28-at-22-26-46-1.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/RkF5zfzR/Whats-App-Image-2026-08-28-at-22-26-46-2.jpg" alt="כלב בטיול" class="gallery-item">
+
+                    <img src="https://i.ibb.co/KjrZNsk1/Whats-App-Image-2026-08-28-at-22-26-48.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/hR55xzSq/Whats-App-Image-2026-08-28-at-22-26-48-8.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/0yJb80Fj/Whats-App-Image-2026-08-28-at-22-26-48-7.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/qMCWjRDP/Whats-App-Image-2026-08-28-at-22-26-48-6.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/BHX1FfsS/Whats-App-Image-2026-08-28-at-22-26-48-5.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/xK4cFxv8/Whats-App-Image-2026-08-28-at-22-26-48-4.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/9kVHn6Jy/Whats-App-Image-2026-08-28-at-22-26-48-3.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/hFs0fW0n/Whats-App-Image-2026-08-28-at-22-26-48-2.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/3Y7Tc7nm/Whats-App-Image-2026-08-28-at-22-26-48-1.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/Sj1hnC4/Whats-App-Image-2026-08-28-at-22-26-47.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/zTkDZ1BV/Whats-App-Image-2026-08-28-at-22-26-47-3.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/k2bfSSnS/Whats-App-Image-2026-08-28-at-22-26-47-2.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/23pqpP4R/Whats-App-Image-2026-08-28-at-22-26-47-1.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/N6z4YDGn/Whats-App-Image-2026-08-28-at-22-26-46.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/8n7YLHhd/Whats-App-Image-2026-08-28-at-22-26-46-1.jpg" alt="כלב בטיול" class="gallery-item">
+                    <img src="https://i.ibb.co/RkF5zfzR/Whats-App-Image-2026-08-28-at-22-26-46-2.jpg" alt="כלב בטיול" class="gallery-item">
+                </div>
+            </div>
+        </section>
+
+        <section id="faq">
+            <h2 class="section-title">שאלות נפוצות</h2>
+            <details>
+                <summary>באילו ימים ושעות השירות פועל?</summary>
+                <p>השירות פועל בימי חול, ימים ראשון עד חמישי בלבד. השירות אינו פועל בימי שישי ושבת.</p>
+            </details>
+            <details>
+                <summary>מי בדיוק מטייל עם הכלב שלי?</summary>
+                <p>יוסי מטייל עם הכלבים באופן אישי! אנו עסק משפחתי ללא עובדים מתחלפים, כך שהכלב שלכם זוכה ליציבות, היכרות רציפה ויחס חם ואוהב.</p>
+            </details>
+            <details>
+                <summary>איך מחושבת ההנחה של המנוי החודשי (950 ₪ במקום 1,100 ₪)?</summary>
+                <p>בחישוב יומיומי לפי 50 ₪ לטיול בודד, כפול כ-22 ימי פעילות בחודש (א'-ה'), התימחור המלא מגיע ל-1,100 ₪. ברישום למנוי החודשי הקבוע תיהנו ממחיר גלובלי מוזל של 950 ₪ בלבד – חיסכון משמעותי ושריון מקום קבוע בלו"ז!</p>
+            </details>
+            <details>
+                <summary>איך מחושבת ההנחה לכלב שני מהבית?</summary>
+                <p>הכלב הראשון מתומחר במחיר מלא לפי סוג השירות שנבחר, והכלב השני מאותו הבית מקבל 50% הנחה אוטומטית.</p>
+            </details>
+            <details>
+                <summary>מה קורה בימים של מזג אוויר קיצוני (גשם חזק או חום כבד)?</summary>
+                <p>בריאות ובטיחות הכלב הן מעל הכל. בימים חמים במיוחד אנחנו מקפידים לצעוד אך ורק בצל, על מדשאות ומסלולים שאינם לוהטים, ועם עצירות שתייה תכופות. בימים גשומים סוערים נצא לטיול צרכים קצר וממוקד, ונשליט משחק, צומי ואינטראקציה בתוך הבית כדי לפרוק אנרגיה בבטחה.</p>
+            </details>
+            <details>
+                <summary>איך מועברים המפתחות לבית והאם זה בטוח?</summary>
+                <p>המפתחות נשמרים אצלנו בבטחה מלאה וללא שום פרטים מזהים (כגון כתובת או שם משפחה). מסירת המפתחות מתבצעת באופן מסודר במהלך פגישת ההיכרות הראשונית בביתכם, לאחר שתכירו את יוסי ותראו את החיבור שלו לכלב.</p>
+            </details>
+        </section>
+
+        <section id="contact">
+            <h2 class="section-title">דברו איתנו ונשמח להכיר את הכלב שלכם</h2>
+            <form onsubmit="event.preventDefault(); alert('הפרטים נשלחו! נחזור אליכם בהקדם.');">
+                <input type="text" placeholder="שם מלא" aria-label="שם מלא" required>
+                <input type="tel" inputmode="tel" placeholder="מספר טלפון" aria-label="מספר טלפון" required>
+                <input type="text" placeholder="שכונת מגורים בר&quot;ג / גבעתיים" aria-label="שכונת מגורים ברמת גן או גבעתיים">
+                <input type="text" placeholder="שם הכלב/ה והגזע" aria-label="שם הכלב או הכלבה והגזע">
+                <textarea rows="3" placeholder="הערות או בקשות מיוחדות?" aria-label="הערות או בקשות מיוחדות"></textarea>
+                <button type="submit" class="btn">לשליחת פרטים ותיאום שיחה</button>
+            </form>
+        </section>
+
+    </main>
+
+    <a href="https://wa.me/972534414181" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="פנייה ב-WhatsApp">
+        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <footer>
+        <p>© כל הזכויות שמורות - שירות טיול כלבים אישי ברמת גן וגבעתיים</p>
+    </footer>
+
+</body>
+</html>
